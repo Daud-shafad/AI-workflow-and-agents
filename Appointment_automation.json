@@ -1,0 +1,227 @@
+{
+  "name": "Appointment_automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Doctor Appointment Form",
+        "formDescription": "Please make sure to enter the correct information, to get your appointment as much as possible.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Patient-name",
+              "placeholder": "Your full name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Patient-phone",
+              "fieldType": "number",
+              "placeholder": "your phone number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Appointment-date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Doctor-name",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Dr: ahmed (public health)"
+                  },
+                  {
+                    "option": "Dr: ali (anatomy)"
+                  },
+                  {
+                    "option": "Drs: fatima (women and womb)"
+                  },
+                  {
+                    "option": "Dr: hussein (physiotherapy)"
+                  },
+                  {
+                    "option": "Dr: abdirahman (neurology)"
+                  },
+                  {
+                    "option": "Dr: yahye ali (bones)"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Send your Appointment now"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -336,
+        0
+      ],
+      "id": "08817b15-fb80-42b3-903b-1725d6fca9ec",
+      "name": "appointment_form",
+      "webhookId": "1217a089-8679-4eb9-8aad-76ae766195ca",
+      "executeOnce": true,
+      "alwaysOutputData": false,
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1nT6IrJJucxHhgViVCrxlLlGx7qXTZS5M6KoD2KUBt7M",
+          "mode": "list",
+          "cachedResultName": "Doctor_Appointment",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nT6IrJJucxHhgViVCrxlLlGx7qXTZS5M6KoD2KUBt7M/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nT6IrJJucxHhgViVCrxlLlGx7qXTZS5M6KoD2KUBt7M/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Patient_name": "={{ $json['Patient-name'] }}",
+            "Patient_phone": "={{ $json['Patient-phone'] }}",
+            "Appointment_Date": "={{ $json['Appointment-date'] }}",
+            "Doctor_name": "={{ $json['Doctor-name'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Patient_name",
+              "displayName": "Patient_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Patient_phone",
+              "displayName": "Patient_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Appointment_Date",
+              "displayName": "Appointment_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Doctor_name",
+              "displayName": "Doctor_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -128,
+        0
+      ],
+      "id": "896a56cf-457c-42c9-ac33-1fde90bbd54f",
+      "name": "appointment_sheet",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rphsBlEBQHl2wDA6",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "differentwarrior1327@gmail.com",
+        "subject": "New Appointment",
+        "emailType": "text",
+        "message": "=Hey, New Appointment in here, check the info of the patient.\n\n```\n\nPatient_name = {{ $json.Patient_name}}\n\nPatient_phone = {{ $json.Patient_phone}}\n\nAppointment_Date = {{ $json.Appointment_Date }}\n\nDoctor_name = {{ $json.Doctor_name }}\n\nif you want to call the patient when the doctor becomes ready to fulfill the appointment you have to look back his phone and call him and below is his phone:\n\npatient_phone_number = {{ $json.Patient_phone}}\n\n```\nthanks for your workflow\nhave a nice day/night.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        80,
+        0
+      ],
+      "id": "dd35dde8-890e-4878-9abb-425aa3f5f334",
+      "name": "appointment_email_generator_trigger",
+      "webhookId": "fb8c789b-e44d-4b60-8308-5a444c85ccac",
+      "executeOnce": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "bANeCD1YvEjegWDJ",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "appointment_form": {
+      "main": [
+        [
+          {
+            "node": "appointment_sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "appointment_sheet": {
+      "main": [
+        [
+          {
+            "node": "appointment_email_generator_trigger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9dc6a84e-6b7c-478b-9b54-8049a9943bc6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "53f096cbf9b795a2fb241eb3dd494cc34246c402244e05368d7bbe3027c331a8"
+  },
+  "id": "HuLFWurKw54MriJQ",
+  "tags": [
+    {
+      "createdAt": "2025-09-23T14:04:02.954Z",
+      "updatedAt": "2025-09-23T14:04:02.954Z",
+      "id": "OSYjL61Yz65xRkVH",
+      "name": "learnn8nwithmaverick"
+    }
+  ]
+}

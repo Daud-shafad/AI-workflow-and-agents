@@ -1,0 +1,152 @@
+{
+  "name": "AI-AGENT-CYBERSECURITY-TASKS",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -784,
+        -96
+      ],
+      "id": "bd465bc1-3c0a-4a0b-b0cf-232af66d9321",
+      "name": "When chat message received",
+      "webhookId": "db4d2563-5f81-4d3c-954d-4a32db8815e9"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant\nwhen ask about tasks, make sure to use the Google Tasks Tool, and print the cybersecurity task lists to get the appropriate number of task and provide a good summary"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -464,
+        -96
+      ],
+      "id": "b050599a-0ccd-4bb2-a8e0-5cea0e623e6a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -368,
+        96
+      ],
+      "id": "721f0bdc-c36f-40d2-a7f6-7be003740775",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "task": "WXBLdjgtZ0QtMmZYV19XRw",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleTasksTool",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        96
+      ],
+      "id": "b0d29965-c229-49a0-85aa-0a7705c908ab",
+      "name": "Get many tasks in Google Tasks",
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "id": "nlfk2AZkpHd6qwK0",
+          "name": "Google Tasks account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "deepseek-r1-distill-llama-70b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        96
+      ],
+      "id": "4f1d0e71-7d26-44cd-b346-37a436bbbf6e",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "SsCvo4v1porUUvfd",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many tasks in Google Tasks": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "96a6ca16-59c6-4bb8-8b1f-8e336b6ed70d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "53f096cbf9b795a2fb241eb3dd494cc34246c402244e05368d7bbe3027c331a8"
+  },
+  "id": "9YXtb8Ofgsr0wAfq",
+  "tags": [
+    {
+      "createdAt": "2025-10-01T07:39:24.215Z",
+      "updatedAt": "2025-10-01T07:39:24.215Z",
+      "id": "CpkuRj6UP47k6Rzq",
+      "name": "cybersecurity-tasks"
+    }
+  ]
+}

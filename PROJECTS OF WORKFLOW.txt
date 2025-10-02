@@ -1,0 +1,10 @@
+PROJECTS I WANT TO MAKE IN WORKFLOWS TO UNDERSTAND IT EVERY SINGLE DETAIL ABOUT WORKFLOWS AND THEIR IMPORTANCE
+______________________________________________________________________________________________________________
+
+1- intermediate real estate project of workflow that contains: (form, sheets, API's, AI model, Gmail)
+
+
+2- intermediate secretary of president agent workflow that contains: (open chat, chat model, AI agent, memory, API, tool)
+
+
+3- a project of school registration workflow that contains: (form, sheets, API, AI agent, memory, chat model, tool, Gmail)

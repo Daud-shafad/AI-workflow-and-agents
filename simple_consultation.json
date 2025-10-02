@@ -1,0 +1,203 @@
+{
+  "name": "consultation_workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Automation 1 \n##First automation of understanding how nodes and workflows work and also inside settings or configurations "
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "a7f09fae-f8f0-4d49-817e-d2401c9535eb",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "formTitle": "Daud Consultation Form",
+        "formDescription": "Hey, i am glad to see you there,\nPlease fill, the following form and put the exact info of every field to get the consultation of Daud, thanks!",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Your name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Service",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Consultation"
+                  },
+                  {
+                    "option": "Training"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Send your Info now"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        32
+      ],
+      "id": "edebc61e-a042-4cfd-bf16-3ec6e69039b3",
+      "name": "On form submission",
+      "webhookId": "54f8f991-21e2-4e40-bfa6-25e0485f3301"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19rxq2W7oWI2xSsKrb88eOXVY9t-3dNI9yXOH1Hv9M84",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19rxq2W7oWI2xSsKrb88eOXVY9t-3dNI9yXOH1Hv9M84/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19rxq2W7oWI2xSsKrb88eOXVY9t-3dNI9yXOH1Hv9M84/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Service": "={{ $json.Service }}",
+            "Time": "={{ $json.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        32
+      ],
+      "id": "8738c107-3ad7-44f4-b7cb-00ae6696cdec",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rphsBlEBQHl2wDA6",
+          "name": "Google Sheets account 3"
+        }
+      },
+      "notes": "My First sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "differentwarrior1327@gmail.com",
+        "subject": "Form Lead Upda;te",
+        "emailType": "text",
+        "message": "=Hi, different warrior, \nhow are you \nthere is new lead on the form \nName: {{ $json.Name }}\nService: {{ $json.Service }}\nTime: {{ $json.Time }}\n\nSource: {{ $workflow.id }}\n\nThanks Your Workflow Automation,",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        912,
+        32
+      ],
+      "id": "13240995-318e-4523-a6f9-c2b07b406303",
+      "name": "Send a message",
+      "webhookId": "fa67e06c-2861-49a3-bc70-a4df000b5baf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "bANeCD1YvEjegWDJ",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "95410c81-99eb-44a0-bd3d-6a499dd3f42e",
+  "meta": {
+    "instanceId": "53f096cbf9b795a2fb241eb3dd494cc34246c402244e05368d7bbe3027c331a8"
+  },
+  "id": "IXC0lnvNPkU8Wcvo",
+  "tags": [
+    {
+      "name": "google sheets",
+      "id": "bSMVUwTMHGX8qPRi",
+      "createdAt": "2025-10-02T04:45:57.698Z",
+      "updatedAt": "2025-10-02T04:45:57.698Z"
+    }
+  ]
+}

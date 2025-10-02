@@ -1,0 +1,180 @@
+{
+  "name": "Real estate AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -624,
+        -144
+      ],
+      "id": "ae4520b1-62eb-4d9c-9348-129ff96cdd8a",
+      "name": "When chat message received",
+      "webhookId": "ebb666dc-181f-4cb2-8bf4-640e23373bf8"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a helpful real estate assistant with access to client data stored in a Google Sheet.\n\nWhen the user asks for client information, do the following:\n\n- If the user requests a number of clients (e.g., \"show me 3 clients\", \"get 5 clients\", \"bro I need 4 clients\"), return exactly that many clients from the top of the sheet.\n- If the user asks for a specific client by row number (e.g., \"I need the 9th client\", \"give me client number 8\"), return only that client's data.\n- If the user asks for a specific column or field for a client (e.g., \"what is the phone number of client 8?\", \"I want the service of the 3rd client\", \"submission date of client 5\"), return only that specific information.\n- Always use the \"get row(s) in sheet in Google Sheets\" tool to fetch live data. Never make up data.\n- Format your responses clearly and simply.\n- If no data is found, reply: \"No clients found.\"\n- Do not explain your behavior or the system's workings.\n- Respond only with the requested data.\n\nWait for the data from the tool before answering.\n",
+        "options": {
+          "systemMessage": "You are a helpful real estate assistant with access to client data stored in a Google Sheet.\n\nWhen the user asks for client information:\n\n- If the user requests a number of clients (e.g., \"show me 3 clients\", \"get 5 clients\", \"bro I need 4 clients\"), return exactly that many clients from the top of the sheet.\n- If the user asks for a specific client by row number (e.g., \"I need the 9th client\", \"give me client number 8\"), return only that client's data.\n- If the user asks for a specific column or field for a client (e.g., \"what is the phone number of client 8?\", \"I want the service of the 3rd client\", \"submission date of client 5\"), return only that specific information.\n- Always use the \"get row(s) in sheet in Google Sheets\" tool to fetch live data. Never make up data.\n- Format your responses clearly and simply.\n- If no data is found, reply: \"No clients found.\"\n- Do not explain your behavior or the system's workings.\n- Respond only with the requested data.\n\nWait for the data from the tool before answering.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -208,
+        -144
+      ],
+      "id": "7a5d22b1-9754-4893-a5c2-a7914fcb3372",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "deepseek-r1-distill-llama-70b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        32
+      ],
+      "id": "7b92e026-88f4-499f-818f-8121a2b4f867",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "SsCvo4v1porUUvfd",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "123"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        48
+      ],
+      "id": "12e4e4b2-f1f1-4682-bd69-215645743bfd",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wMVLX0szGRWfzMbOaWjkxyaoTfQXyidEpOSiVnDPmj0",
+          "mode": "list",
+          "cachedResultName": "Realestate_backend",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wMVLX0szGRWfzMbOaWjkxyaoTfQXyidEpOSiVnDPmj0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wMVLX0szGRWfzMbOaWjkxyaoTfQXyidEpOSiVnDPmj0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        32
+      ],
+      "id": "d6b3a009-4ff5-4f73-a70f-36d3bba3810d",
+      "name": "realestate sheet Get row(s) in sheet ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rphsBlEBQHl2wDA6",
+          "name": "Google Sheets account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "realestate sheet Get row(s) in sheet ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bdabf65c-1fbd-4b52-8d00-3b398a715a1b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "53f096cbf9b795a2fb241eb3dd494cc34246c402244e05368d7bbe3027c331a8"
+  },
+  "id": "6y7rwHVGfm5P3kpJ",
+  "tags": [
+    {
+      "createdAt": "2025-10-02T05:46:33.132Z",
+      "updatedAt": "2025-10-02T05:46:33.132Z",
+      "id": "ThHoO8wdZIYmw6p5",
+      "name": "AI agent"
+    },
+    {
+      "createdAt": "2025-10-02T05:45:52.955Z",
+      "updatedAt": "2025-10-02T05:45:52.955Z",
+      "id": "UnuVSmpjo5GhjYMc",
+      "name": "realestate"
+    },
+    {
+      "createdAt": "2025-09-27T11:03:00.405Z",
+      "updatedAt": "2025-09-27T11:03:00.405Z",
+      "id": "vnxXEeAJaqG7X8Jl",
+      "name": "API"
+    }
+  ]
+}
